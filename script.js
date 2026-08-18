@@ -107,7 +107,10 @@ function recomputeTimeline(){
   TIMELINE_END = new Date(maxEnd.getTime() + 7*86400000);
 
   const _now = new Date();
-  TODAY = new Date(Date.UTC(_now.getFullYear(), _now.getMonth(), _now.getDate()));
+  // Keep the marker position and its displayed label on the same calendar day.
+  // The label is formatted in UTC below, so derive TODAY from UTC as well;
+  // using local getters can place the line one day early near midnight.
+  TODAY = new Date(Date.UTC(_now.getUTCFullYear(), _now.getUTCMonth(), _now.getUTCDate()));
 
   totalDays = Math.round((TIMELINE_END - TIMELINE_START) / 86400000) + 1;
   chartWidth = totalDays * DAY_WIDTH;
@@ -547,4 +550,3 @@ document.getElementById('resetAllBtn').addEventListener('click', ()=>{
   populateCatSelect();
   flashSaved();
 });
-
