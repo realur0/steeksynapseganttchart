@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steel Synapse — Season Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="steel_synapse_gantt.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="badge"><span>SS</span></div>
+    <div>
+      <h1>Steel Synapse</h1>
+      <p>Season Plan · FLL 2026</p>
+    </div>
+  </div>
+  <div class="meta-block">
+    Project start: <b>Tue Aug 8, 2026</b><br>
+    Roster: Adi · Ayan · Benny · Tarun · Siddh · Porter · Rayansh
+  </div>
+</header>
+
+<div class="legend">
+  <span><span class="sw" style="background:var(--game)"></span>Robot Game</span>
+  <span><span class="sw" style="background:var(--design)"></span>Robot Design</span>
+  <span><span class="sw" style="background:var(--innov)"></span>Innovation</span>
+  <span><span class="sw" style="background:var(--core)"></span>Core Values</span>
+  <span><span class="sw" style="background:var(--today)"></span>Today</span>
+  <button class="legend-btn" id="resetAllBtn" title="Reset all categories to the original dataset">↺ Reset All</button>
+</div>
+
+<div class="accordion" id="accordion"></div>
+
+<section class="roles-section">
+  <button class="roles-toggle" id="rolesToggle" aria-expanded="false" aria-controls="rolesDrawer">
+    <span>Team Roster</span>
+    <span class="hint">7 members / assignments</span>
+    <svg class="chev" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="roles-drawer" id="rolesDrawer">
+    <div class="roles-drawer-inner">
+      <div class="roles-grid" id="rolesGrid"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Source: Steel Synapse Timeline PDF · adityasingh61.github.io/steelsynapse.github.io
+  <div class="saved-note" id="savedNote">Edits are saved automatically in your browser.</div>
+</footer>
+
+<!-- ---------- Task Modal ---------- -->
+<div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle"><span class="cat-dot" id="modalCatDot"></span><span id="modalTitleText">Add Task</span></h3>
+      <button class="close" id="modalClose" aria-label="Close dialog">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="f-name">Task Name</label>
+        <input type="text" id="f-name" placeholder="e.g. Make Run 1" maxlength="120" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="f-owner">Owner</label>
+        <input type="text" id="f-owner" placeholder="e.g. Benny, Full Team, Build Team" maxlength="60" autocomplete="off">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-start">Start Date</label>
+          <input type="date" id="f-start">
+        </div>
+        <div class="field">
+          <label for="f-end">End Date</label>
+          <input type="date" id="f-end">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-pct">Progress %</label>
+          <input type="number" id="f-pct" min="0" max="100" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="f-cat">Category</label>
+          <select id="f-cat"></select>
+        </div>
+      </div>
+      <div class="field-error" id="f-error"></div>
+      <div class="field-hint" id="f-hint">Tip: end date should be on or after start date. Progress is 0–100.</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-danger" id="modalDelete" style="display:none;">Delete Task</button>
+      <button class="btn" id="modalCancel">Cancel</button>
+      <button class="btn btn-primary" id="modalSave">Save</button>
+    </div>
+  </div>
+</div>
+
+  <script src="steel_synapse_gantt.js"></script>
+</body>
+</html>
+
+
